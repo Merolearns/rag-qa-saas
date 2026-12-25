@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Question - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ item.question }}</h1>
+<p class="muted">Asked {{ item.created_at[:16].replace('T', ' ') }}</p></div>
+<a class="btn" href="{{ url_for('history') }}">Back to history</a></div>
+{% set result = {"found": item.found, "answer": item.answer, "citations": item.citations} %}
+{% include "_answer.html" %}
+{% endblock %}

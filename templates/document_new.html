@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Add document - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Add a document</h1>
+<p class="muted">Upload a .txt or .md file (5 MB limit), paste text, or load a bundled sample. The document is chunked and indexed immediately.</p></div></div>
+<section class="card">
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Document name <input type="text" name="name" placeholder="Leave blank to use the file name or sample title"></label>
+    <label>Upload a file <input type="file" name="file" accept=".txt,.md"></label>
+    <label>Or paste text <textarea name="text" rows="10" placeholder="Paste the document text here"></textarea></label>
+    <fieldset>
+      <legend>Or load a sample document</legend>
+      {% for key, (title, filename) in samples.items() %}
+      <label class="choice"><input type="radio" name="sample" value="{{ key }}"> {{ title }}</label>
+      {% endfor %}
+      <label class="choice"><input type="radio" name="sample" value="" checked> None - use my file or pasted text</label>
+    </fieldset>
+    <button class="btn primary" type="submit">Add and index</button>
+  </form>
+</section>
+{% endblock %}

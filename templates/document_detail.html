@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ document.name }} - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ document.name }}</h1>
+    <p class="muted"><span class="chip">{{ document.source }}</span> {{ document.word_count }} words, {{ document.chunk_count }} chunks, added {{ document.created_at[:10] }}</p>
+  </div>
+  <form class="inline" method="post" action="{{ url_for('delete_document', document_id=document.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn" type="submit">Delete document</button>
+  </form>
+</div>
+
+<section class="card">
+  <h2>Chunks</h2>
+  <p class="muted small">Retrieval searches these chunks with BM25. Citations point at a chunk as [{{ document.name }} &sect;N].</p>
+  {% for chunk in document.chunks %}
+  <div class="chunk-card">
+    <p class="clause-head"><strong>&sect;{{ loop.index }}</strong> <span class="muted small">{{ chunk|length }} characters</span></p>
+    <p>{{ chunk }}</p>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Full text</h2>
+  <p class="doc-text">{{ document.text }}</p>
+</section>
+{% endblock %}

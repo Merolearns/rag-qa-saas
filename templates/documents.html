@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Documents - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Documents</h1><p class="muted">Everything you ask is answered only from these files.</p></div>
+  <a class="btn primary" href="{{ url_for('new_document') }}">Add document</a>
+</div>
+<section class="card">
+  {% if documents %}
+  <ul class="session-list">
+    {% for d in documents %}
+    <li>
+      <a href="{{ url_for('document_detail', document_id=d.id) }}">{{ d.name }}</a>
+      <span class="chip">{{ d.source }}</span>
+      <span class="muted small">{{ d.word_count }} words, {{ d.chunk_count }} chunks</span>
+      <span class="spacer"></span>
+      <span class="muted small">{{ d.created_at[:10] }}</span>
+      <form class="inline" method="post" action="{{ url_for('delete_document', document_id=d.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link-btn danger" type="submit">Delete</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No documents yet. <a href="{{ url_for('new_document') }}">Add one</a> to start asking questions.</p>
+  {% endif %}
+</section>
+{% endblock %}

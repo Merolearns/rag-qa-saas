@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Your knowledge base</h1>
+    <p class="muted">{{ tagline }}</p>
+  </div>
+  <a class="btn primary" href="{{ url_for('ask') }}">Ask a question</a>
+</div>
+
+<section class="stat-grid">
+  <div class="card stat"><span class="stat-num">{{ stats.documents }}</span><span class="muted">documents</span></div>
+  <div class="card stat"><span class="stat-num">{{ stats.chunks }}</span><span class="muted">chunks indexed</span></div>
+  <div class="card stat"><span class="stat-num">{{ stats.questions }}</span><span class="muted">questions asked</span></div>
+</section>
+
+<section class="card chart-box">
+  <h2>Chunks per document</h2>
+  {{ chart_svg|safe }}
+</section>
+
+<section class="card">
+  <h2>Recent documents</h2>
+  {% if documents %}
+  <ul class="session-list">
+    {% for d in documents %}
+    <li>
+      <a href="{{ url_for('document_detail', document_id=d.id) }}">{{ d.name }}</a>
+      <span class="chip">{{ d.source }}</span>
+      <span class="muted small">{{ d.word_count }} words, {{ d.chunk_count }} chunks</span>
+      <span class="spacer"></span>
+      <span class="muted small">{{ d.created_at[:10] }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">Nothing yet. <a href="{{ url_for('new_document') }}">Add your first document</a> - a bundled sample takes seconds.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Recent questions</h2>
+  {% if questions %}
+  <ul class="session-list">
+    {% for q in questions %}
+    <li>
+      <a href="{{ url_for('history_detail', question_id=q.id) }}">{{ q.question }}</a>
+      {% if q.found %}<span class="chip">answered</span>{% else %}<span class="chip miss">not in documents</span>{% endif %}
+      <span class="spacer"></span>
+      <span class="muted small">{{ q.created_at[:10] }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No questions yet. <a href="{{ url_for('ask') }}">Ask your first question</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

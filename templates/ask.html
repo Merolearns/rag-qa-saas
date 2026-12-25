@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Ask - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Ask a question</h1>
+<p class="muted">Answers are extractive quotes assembled from your own documents, with inline citations like [Document &sect;2]. If your documents do not cover the question, the app says so plainly.</p></div></div>
+<section class="card">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Question <input type="text" name="question" value="{{ question }}" placeholder="e.g. How many days per week can employees work remotely?" required></label>
+    <button class="btn primary" type="submit">Ask</button>
+  </form>
+</section>
+{% set result = result %}
+{% include "_answer.html" %}
+{% endblock %}

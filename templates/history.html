@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}History - RAG Q&amp;A{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Ask history</h1><p class="muted">Every question you have asked, newest first.</p></div>
+<a class="btn primary" href="{{ url_for('ask') }}">Ask a question</a></div>
+<section class="card">
+  {% if questions %}
+  <ul class="session-list">
+    {% for q in questions %}
+    <li>
+      <a href="{{ url_for('history_detail', question_id=q.id) }}">{{ q.question }}</a>
+      {% if q.found %}<span class="chip">answered</span>{% else %}<span class="chip miss">not in documents</span>{% endif %}
+      <span class="muted small">{{ q.citations|length }} sources</span>
+      <span class="spacer"></span>
+      <span class="muted small">{{ q.created_at[:16].replace('T', ' ') }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No questions yet. <a href="{{ url_for('ask') }}">Ask your first question</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

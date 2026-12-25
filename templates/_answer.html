@@ -1,0 +1,20 @@
+{% if result %}
+<section class="card">
+  <h2>Answer</h2>
+  {% if result.found %}
+  <p class="answer-box">{{ result.answer }}</p>
+  <p class="muted small">Extractive answer: sentences quoted from your documents and assembled by BM25 ranking. No generative model was used.</p>
+  <h2>Sources</h2>
+  {% for c in result.citations %}
+  <div class="source-card">
+    <p class="source-head"><strong>{{ c.document_name }}</strong> <span class="chip">&sect;{{ c.chunk_index + 1 }}</span> <span class="muted small">BM25 score {{ c.score }}</span></p>
+    <blockquote>{{ c.snippet }}{% if c.snippet|length >= 280 %}...{% endif %}</blockquote>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="not-found">
+    <p><strong>Not in your documents.</strong> Nothing in your uploaded documents matched that question closely enough to quote. Try rephrasing, or add a document that covers the topic.</p>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
