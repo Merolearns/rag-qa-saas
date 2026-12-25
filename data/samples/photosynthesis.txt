@@ -1,0 +1,11 @@
+How Photosynthesis Works
+
+Photosynthesis is the process by which green plants, algae, and some bacteria convert light energy into chemical energy stored in sugars. In plants, photosynthesis takes place mainly in the leaves, inside organelles called chloroplasts. Chloroplasts contain chlorophyll, the green pigment that absorbs sunlight most strongly in the blue and red parts of the spectrum and reflects green light, which is why leaves look green.
+
+The process has two stages. The light-dependent reactions happen in the thylakoid membranes of the chloroplast. There, sunlight splits water molecules, releasing oxygen as a byproduct, and the energy is captured in two carrier molecules, ATP and NADPH. Every oxygen molecule in the air we breathe came from this splitting of water, not from carbon dioxide.
+
+The second stage, the Calvin cycle, takes place in the stroma, the fluid surrounding the thylakoids. Using the ATP and NADPH from the first stage, the plant fixes carbon from carbon dioxide into organic molecules, eventually producing glucose. The Calvin cycle does not need light directly, but it stops soon after darkness falls because its supply of ATP and NADPH runs out.
+
+Several factors limit the rate of photosynthesis. Light intensity matters up to a saturation point, beyond which more light does not help. Carbon dioxide concentration is often the limiting factor in a closed greenhouse, which is why commercial growers sometimes enrich the air. Temperature also matters: the enzymes of the Calvin cycle work slowly in the cold and begin to denature above about 35 degrees Celsius.
+
+Photosynthesis is the foundation of nearly all life on Earth. It produces the oxygen in the atmosphere, and the sugars it creates feed the plant itself and, directly or indirectly, almost every animal. Fossil fuels are the stored remains of ancient photosynthesis, which is why burning them returns carbon dioxide that was captured hundreds of millions of years ago.

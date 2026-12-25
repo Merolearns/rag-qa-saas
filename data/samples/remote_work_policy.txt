@@ -1,0 +1,11 @@
+Remote Work Policy
+
+Our company supports remote work because focused, uninterrupted time produces better results than a crowded open office. Any employee who has completed their first ninety days may work remotely up to three days per week, provided their role does not require physical presence in the office. Managers approve remote schedules in writing, and schedules are reviewed every quarter to make sure coverage for customers and teammates stays reliable.
+
+Employees working remotely must be reachable on the team chat and by phone during their agreed core hours, which are 10 a.m. to 3 p.m. in their local time zone. Core hours exist so that meetings, pairing sessions, and quick questions can happen without days of back-and-forth. Outside core hours, employees may structure their day as they like, as long as deadlines are met and handoffs are documented in the project tracker.
+
+The company provides a laptop, an external monitor, and a one-time home office stipend of 500 dollars for a desk and chair. Internet costs are not reimbursed, but employees who travel to the office from more than fifty miles away on a required on-site day may claim mileage. All remote work must be performed from the employee's home country for tax and insurance reasons, unless a manager approves a short exception in advance.
+
+Security rules apply at home exactly as they do in the office. Company data may only be stored on the company laptop, the disk must stay encrypted, and screens must lock after five minutes of inactivity. Public Wi-Fi may be used only through the company VPN. Anyone who suspects a lost or stolen device must notify the security team within one hour so accounts can be frozen before data is exposed.
+
+Performance is judged on output, not on hours visible in an office. Each team publishes weekly goals, and remote employees join the same review meetings as everyone else. If a remote arrangement stops working - missed deadlines, unreachable during core hours, or repeated quality problems - a manager may reduce remote days after a documented conversation and a two-week improvement period. The policy is reviewed annually by the operations team.

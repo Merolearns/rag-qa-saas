@@ -1,0 +1,11 @@
+HTTP Caching Explained
+
+HTTP caching lets a browser or an intermediary proxy store a copy of a response and reuse it for later requests, which cuts latency and reduces load on the origin server. A response is cacheable when the method is safe, usually GET, and the status code is one that the specification defines as cacheable by default, such as 200, 301, or 404. Servers signal how a response may be cached with the Cache-Control header.
+
+The max-age directive tells a cache how many seconds a response stays fresh. While a response is fresh, the browser serves it straight from cache without contacting the server at all. The no-cache directive is widely misunderstood: it does not mean "do not store" - it means the cache must revalidate with the origin before reusing the stored response. The directive that truly prevents storage is no-store, which is the right choice for sensitive data such as banking pages.
+
+When a response goes stale, caches revalidate it. The server can supply an ETag, a version identifier for the resource, and the cache sends it back in an If-None-Match header. If the resource has not changed, the server replies 304 Not Modified with no body, which is far cheaper than resending the full response. Last-Modified and If-Modified-Since provide the same idea with timestamps instead of opaque tags.
+
+Private and shared caches behave differently. A response marked private may be stored only by the user's own browser, never by a shared proxy or CDN. A public response may be stored by any cache. Authenticated responses are not stored by shared caches by default, because one user's data must never leak to another user through a shared cache entry.
+
+Good caching policy is a trade-off. Static assets with fingerprints in their file names, such as app-a3f2c1.js, can be cached for a year with the immutable directive because any change produces a new URL. HTML pages, by contrast, usually get a short max-age or no-cache so that visitors see new content quickly while still benefiting from fast 304 revalidations.
